@@ -15,7 +15,6 @@ import android.util.Log
 import androidx.annotation.NonNull
 import androidx.annotation.RequiresApi
 import androidx.documentfile.provider.DocumentFile
-import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -158,7 +157,9 @@ class MediaStorePlusPlugin : FlutterPlugin, MethodCallHandler, ActivityAware,
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
-        this.activity = binding.activity as FlutterActivity
+        // No cast to FlutterActivity: the host can be a FlutterFragmentActivity, and the
+        // cast then throws ClassCastException on every config-change relaunch.
+        this.activity = binding.activity
         binding.addActivityResultListener(this)
     }
 
